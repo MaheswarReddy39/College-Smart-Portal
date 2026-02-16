@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#020617;
+  --card:rgba(255,255,255,0.08);
+  --primary:#38bdf8;
+  --accent:#6366f1;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --success:#22c55e;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#0f172a,#020617);
+  color:var(--text);
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 25px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.header h1{
+  font-size:26px;
+}
+
+.back-btn{
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+  color:#fff;
+  font-size:14px;
+  transition:.3s;
+}
+
+.back-btn:hover{
+  transform:scale(1.05);
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:20px;
+  display:flex;
+  justify-content: center;
+}
+
+/* PROFILE CARD */
+.profile-card{
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+.profile-card img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:4px solid var(--primary);
+  margin-bottom:15px;
+}
+
+.profile-card h2{
+  margin-bottom:5px;
+}
+
+.profile-card p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.edit-btn{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#38bdf8,#6366f1);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.edit-btn:hover{
+  transform:scale(1.05);
+}
+
+/* DETAILS CARD */
+.details-card{
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+  width: 100%;
+}
+
+.details-card h3{
+  margin-bottom:20px;
+  color:var(--primary);
+}
+
+.detail-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  margin-bottom:15px;
+}
+
+.detail-row span:first-child{
+  color:var(--muted);
+}
+
+.detail-row span:last-child{
+  font-weight:600;
+}
+
+.detail-row input{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:8px 12px;
+  border-radius:10px;
+  color:var(--text);
+}
+
+.detail-row input:disabled{
+  opacity:.6;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .container{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Student Profile</h1>
+  <a href="student-dashboard.html" class="back-btn">⬅ Back</a>
+</div>
+
+<div class="container">
+
+  <!-- RIGHT DETAILS -->
+  <div class="details-card">
+  <h3>Personal & Academic Details</h3>
+
+  <div class="detail-row">
+    <span>Name</span>
+    <span id="name"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Roll Number</span>
+    <span id="roll"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Email</span>
+    <span id="email"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Phone</span>
+    <span id="phone"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Year</span>
+    <span id="year"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Semester</span>
+    <span id="semister"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>CGPA</span>
+    <span id="cgpa"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Branch</span>
+    <span id="branch"></span>
+  </div>
+
+  <div class="detail-row">
+    <span>Status</span>
+    <span id="status"></span>
+  </div>
+</div>
+  </div>
+
+</div>
+
+<script>
+let editing = false;
+
+document.querySelector(".edit-btn").onclick = () => {
+  const inputs = document.querySelectorAll(".detail-row input");
+  editing = !editing;
+
+  inputs.forEach(i => i.disabled = !editing);
+  document.querySelector(".edit-btn").innerText =
+    editing ? "Save Profile" : "Edit Profile";
+};
+</script>
+
+<!-- 🔥 Backend file -->
+<script type="module" src="student-profile.js"></script>
+
+</body>
+</html>

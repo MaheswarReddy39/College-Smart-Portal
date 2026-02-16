@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<nav class="navbar">
+    <h1 class="college-name">GATES INSTITUTE OF TECHNOLOGY</h1>
+
+    <div class="theme-switch" onclick="toggleDarkMode()">
+        <div class="switch-circle" id="switchCircle">🌞</div>
+    </div>
+</nav>
+
+<div class="bg-blur"></div>
+
+<div class="wrapper">
+    <div class="login-card">
+
+        <h2 class="title">Student Login</h2>
+        <p class="subtitle">Welcome back!</p>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="text" id="loginEmail" placeholder="Enter Your Roll Number">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword" placeholder="Enter password">
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            </div>
+        </div>
+
+        <div class="remember-box">
+            <input type="checkbox" id="rememberMe">
+            <label>Remember Me</label>
+        </div>
+
+        <button class="btn" id="loginBtn" onclick="login()">
+    <span id="btnText">Login</span>
+</button>
+
+        <a class="forgot" onclick="forgotPassword()">Forgot Password?</a>
+
+        <p class="small-text">
+            New here?
+            <a href="signup.html" class="link">Create an account</a>
+        </p>
+
+        <p class="error" id="loginError"></p>
+
+    </div>
+</div>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBT-U6PdVfWTGfyrjLXy1eR5fpKFbdTLj0",
+    authDomain: "gates-college-portal.firebaseapp.com",
+    projectId: "gates-college-portal",
+    storageBucket: "gates-college-portal.firebasestorage.app",
+    messagingSenderId: "109100912300",
+    appId: "1:109100912300:web:52a929b6733c918fa45909",
+    measurementId: "G-0DEJLC1THZ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+// LOGIN FUNCTION
+window.login = function () {
+  const roll = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+  const error = document.getElementById("loginError");
+
+  if (!roll || !password) {
+    error.innerText = "Enter Roll Number & Password";
+    return;
+  }
+
+  const email = roll + "@devdynasty.edu.in";
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then(() => {
+      localStorage.setItem("studentRoll", roll);
+      window.location.href = "student-dashboard.html";
+    })
+    .catch(err => {
+      if (err.code === "auth/user-not-found") {
+        createUserWithEmailAndPassword(auth, email, password)
+          .then(() => {
+            localStorage.setItem("studentRoll", roll);
+            window.location.href = "student-dashboard.html";
+          })
+          .catch(e => error.innerText = e.message);
+      } else {
+        error.innerText = err.message;
+      }
+    });
+};
+</script>
+<script type="module" src="firebase.js"></script>
+<script type="module" src="student-login.js"></script>
+</body>
+</html>

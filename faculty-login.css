@@ -1,0 +1,51 @@
+/* =====================
+   FACULTY LOGIN THEME
+===================== */
+
+.faculty-body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+.faculty-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.faculty-card .title {
+  color: #ffffff;
+}
+
+.faculty-card .subtitle {
+  color: #cbd5e1;
+}
+
+.faculty-card label,
+.faculty-card .small-text {
+  color: #e5e7eb;
+}
+
+.faculty-card input {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.faculty-card input::placeholder {
+  color: #cbd5e1;
+}
+
+.faculty-btn {
+  background: #2563eb;
+}
+
+.faculty-btn:hover {
+  background: #1d4ed8;
+}
+
+.faculty-card a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.faculty-card a:hover {
+  text-decoration: underline;
+}

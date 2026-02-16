@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Assignments</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#020617,#041b2d);
+  color:#e5f0ff;
+  min-height:100vh;
+}
+.container{
+  max-width:1200px;
+  margin:35px auto;
+  padding:20px;
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+h1{color:#7dd3fc;}
+
+.filters select{
+  background:#020617;
+  color:#7dd3fc;
+  border:1px solid #38bdf8;
+  padding:8px 14px;
+  border-radius:12px;
+  margin-left:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px);}
+
+.subject{color:#38bdf8;font-size:13px;}
+.title{font-size:18px;font-weight:700;margin:6px 0;}
+.meta{font-size:13px;opacity:.8;}
+
+.status{
+  display:inline-block;
+  margin-top:10px;
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+.Pending{background:#facc15;color:#111;}
+.Waiting{background:#22c55e;color:#052e16;}
+.Evaluated{background:#38bdf8;color:#082f49;}
+
+.btn{
+  margin-top:15px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.submitBtn{background:#38bdf8;color:#020617;}
+.viewBtn{background:#22c55e;color:#052e16;}
+
+.resultBox{
+  margin-top:15px;
+  background:#041b2d;
+  padding:14px;
+  border-radius:16px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Your Assignments</h1>
+    <div class="filters">
+      <select id="subjectFilter" onchange="render()">
+        <option value="All">All Subjects</option>
+      </select>
+      <select id="statusFilter" onchange="render()">
+        <option value="All">All Status</option>
+        <option>Pending</option>
+        <option>Waiting</option>
+        <option>Evaluated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- SUBMIT MODAL -->
+<div id="modal" style="display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;">
+  <div style="background:#020617;padding:25px;border-radius:22px;width:420px">
+    <h3 id="mTitle"></h3>
+
+    <textarea id="textAnswer" rows="6"
+      placeholder="Type your answer here..."
+      style="display:none;width:100%;margin-top:15px;
+      background:#041b2d;color:#e5f0ff;border:none;
+      border-radius:14px;padding:12px;"></textarea>
+
+    <input type="file" id="fileInput"
+      style="display:none;margin-top:15px;color:#7dd3fc">
+
+    <br><br>
+    <button class="btn submitBtn" onclick="confirmSubmit()">Submit Assignment</button>
+    <button class="btn" style="background:#555;margin-left:10px" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ================= ASSIGNMENT DATA =================
+const assignments=[
+ {id:1,subject:"DS",title:"Stack Applications",faculty:"Mr. Naveen",due:"2026-09-30",type:["text","file"]},
+ {id:2,subject:"Physics",title:"Newton’s Laws – Real Life",faculty:"Dr. Kumar",due:"2026-09-25",type:["text"]},
+ {id:3,subject:"DBMS",title:"Normalization",faculty:"Mr. Ramesh",due:"2026-09-28",type:["file"]},
+ {id:4,subject:"Chemistry",title:"Corrosion Case Study",faculty:"Dr. Rao",due:"2026-09-20",type:["text","file"]},
+ {id:5,subject:"EVS",title:"Environmental Issues",faculty:"Dr. Meena",due:"2026-09-18",type:["text"]}
+];
+
+// populate subject filter
+[...new Set(assignments.map(a=>a.subject))].forEach(s=>{
+ const o=document.createElement("option");
+ o.value=s;o.textContent=s;
+ subjectFilter.appendChild(o);
+});
+
+let currentAssignment=null;
+
+// STATUS HANDLING
+function getStatus(id){
+ return localStorage.getItem("A_"+id)||"Pending";
+}
+function setStatus(id,status){
+ localStorage.setItem("A_"+id,status);
+}
+
+// RENDER DASHBOARD
+function render(){
+ grid.innerHTML="";
+ assignments.filter(a=>{
+   return (subjectFilter.value==="All"||a.subject===subjectFilter.value) &&
+          (statusFilter.value==="All"||getStatus(a.id)===statusFilter.value);
+ }).forEach(a=>{
+   const s=getStatus(a.id);
+   let action="";
+   if(s==="Pending") action=`<button class="btn submitBtn" onclick="openModal(${a.id})">Submit</button>`;
+   if(s==="Waiting") action=`<span style="color:#22c55e;font-weight:600">Waiting for Evaluation</span>`;
+   if(s==="Evaluated") action=`<button class="btn viewBtn" onclick="toggleResult(${a.id})">View Result</button>`;
+
+   grid.innerHTML+=`
+   <div class="card">
+     <div class="subject">${a.subject}</div>
+     <div class="title">${a.title}</div>
+     <div class="meta">Faculty: ${a.faculty}</div>
+     <div class="meta">Due: ${a.due}</div>
+     <div class="status ${s}">${s}</div><br>
+     ${action}
+
+     <div class="resultBox" id="result-${a.id}">
+       <div><b>Marks:</b> <span id="marks-${a.id}"></span></div>
+       <div style="margin-top:6px"><b>Remarks:</b>
+         <div id="remarks-${a.id}" style="opacity:.85"></div>
+       </div>
+     </div>
+   </div>`;
+ });
+}
+
+// OPEN SUBMIT MODAL
+function openModal(id){
+ currentAssignment=assignments.find(a=>a.id===id);
+ mTitle.textContent=currentAssignment.title;
+
+ textAnswer.value="";
+ fileInput.value="";
+ textAnswer.style.display="none";
+ fileInput.style.display="none";
+
+ if(currentAssignment.type.includes("text")) textAnswer.style.display="block";
+ if(currentAssignment.type.includes("file")) fileInput.style.display="block";
+
+ modal.style.display="flex";
+}
+
+function closeModal(){
+ modal.style.display="none";
+}
+
+// CONFIRM SUBMISSION
+function confirmSubmit(){
+ if(currentAssignment.type.includes("text") && !textAnswer.value.trim()){
+   alert("Please write your answer");
+   return;
+ }
+ if(currentAssignment.type.includes("file") && !fileInput.files.length){
+   alert("Please upload file");
+   return;
+ }
+
+ setStatus(currentAssignment.id,"Waiting");
+ closeModal();
+ render();
+ alert("Assignment submitted successfully!");
+}
+
+// VIEW RESULT (INLINE)
+function toggleResult(id){
+ const box=document.getElementById("result-"+id);
+ if(box.style.display==="block"){
+   box.style.display="none";
+ }else{
+   document.getElementById("marks-"+id).textContent=
+     localStorage.getItem("MARKS_"+id)||"--";
+   document.getElementById("remarks-"+id).textContent=
+     localStorage.getItem("REMARKS_"+id)||"Not provided";
+   box.style.display="block";
+ }
+}
+
+// DEMO: Faculty evaluated (for testing)
+localStorage.setItem("A_1","Evaluated");
+localStorage.setItem("MARKS_1","18 / 20");
+localStorage.setItem("REMARKS_1","Good application of concepts");
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faculty Invigilation Duty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#020617;
+  --card:rgba(255,255,255,0.08);
+  --primary:#facc15;
+  --accent:#6366f1;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#0f172a,#020617);
+  color:var(--text);
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 25px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.header h1{
+  font-size:26px;
+}
+
+.back-btn{
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+  color:#fff;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.back-btn:hover{ transform:scale(1.05); }
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:30px auto;
+  padding:20px;
+}
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.search-box input{
+  flex:1;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  outline:none;
+}
+
+.search-box input::placeholder{
+  color:var(--muted);
+}
+
+/* TABLE */
+.table-wrapper{
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  border-radius:18px;
+  padding:20px;
+  overflow-x:auto;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:900px;
+}
+
+thead{
+  background:linear-gradient(135deg,#facc15,#eab308);
+}
+
+thead th{
+  padding:14px;
+  text-align:left;
+  color:#000;
+  font-size:14px;
+}
+
+tbody tr{
+  transition:0.3s;
+}
+
+tbody tr:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+tbody td{
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .header h1{ font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Invigilation Duty</h1>
+  <a href="faculty-dashboard.html" class="back-btn">⬅ Back</a>
+</div>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by Faculty Name / ID / Date...">
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Faculty ID</th>
+          <th>Faculty Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Session</th>
+          <th>Block</th>
+          <th>Room No</th>
+          <th>Duty Type</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// DUMMY EXCEL DATA (Later backend / Google Sheet replace)
+const dutyData = [
+  {id:"F101",name:"Ramesh",dept:"CSE",date:"20-08-2024",session:"FN",block:"Block B",room:"B-204",duty:"Invigilator"},
+  {id:"F102",name:"Sita",dept:"ECE",date:"20-08-2024",session:"AN",block:"Block A",room:"A-101",duty:"Relief"},
+  {id:"F103",name:"Mahesh",dept:"EEE",date:"21-08-2024",session:"FN",block:"Block C",room:"C-305",duty:"Squad"}
+];
+
+const tableBody = document.getElementById("tableBody");
+const searchInput = document.getElementById("searchInput");
+
+// Render table
+function renderTable(data){
+  tableBody.innerHTML="";
+  data.forEach(item=>{
+    tableBody.innerHTML += `
+      <tr>
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td>${item.dept}</td>
+        <td>${item.date}</td>
+        <td>${item.session}</td>
+        <td>${item.block}</td>
+        <td>${item.room}</td>
+        <td>${item.duty}</td>
+      </tr>
+    `;
+  });
+}
+
+// Initial load
+renderTable(dutyData);
+
+// Search filter (Excel-like)
+searchInput.addEventListener("keyup",()=>{
+  const value = searchInput.value.toLowerCase();
+  const filtered = dutyData.filter(item =>
+    item.id.toLowerCase().includes(value) ||
+    item.name.toLowerCase().includes(value) ||
+    item.date.includes(value)
+  );
+  renderTable(filtered);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="faculty-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1 class="college-name">GATES INSTITUTE OF TECHNOLOGY</h1>
+  </nav>
+
+  <!-- LOGIN CARD -->
+  <div class="wrapper">
+    <div class="login-card faculty-card">
+
+      <h2 class="title">Faculty Login</h2>
+      <p class="subtitle">Authorized Faculty Only</p>
+
+      <!-- EMAIL -->
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter faculty email">
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="input-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="facultyPassword" placeholder="Enter password">
+          <span class="toggle-password" onclick="toggleFacultyPassword()">👁️</span>
+        </div>
+      </div>
+
+      <!-- REMEMBER -->
+      <div class="options">
+        <label>
+          <input type="checkbox"> Remember Me
+        </label>
+      </div>
+
+      <!-- LOGIN BUTTON -->
+      <button class="btn faculty-btn" onclick="facultyLogin()">
+        Login
+      </button>
+
+      <!-- FORGOT PASSWORD -->
+      <p class="small-text">
+        <a href="#">Forgot Password?</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
