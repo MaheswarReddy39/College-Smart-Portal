@@ -1,297 +1,437 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GATES Institute of Technology</title>  <!-- Google Font -->  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  <!-- AOS Animation -->  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">  <style>
-    *{
-      margin:0; padding:0; box-sizing:border-box;
-      font-family:'Poppins',sans-serif;
+  <title>GATES Institute of Technology</title> <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
     }
 
-    body{
-      background: linear-gradient(180deg,#eef2ff,#f8fafc);
-      color:#0f172a;
+    body {
+      background: linear-gradient(180deg, #eef2ff, #f8fafc);
+      color: #0f172a;
     }
 
     /* NAVBAR */
-    header{
-      position:fixed;
-      top:0; width:100%; z-index:1000;
-      background:rgba(255,255,255,0.85);
-      backdrop-filter:blur(14px);
-      box-shadow:0 4px 30px rgba(0,0,0,0.08);
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
     }
-    nav{
-      max-width:1200px;
-      margin:auto;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:15px 20px;
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
     }
-    nav h2{color:#1e3a8a}
-    nav ul{
-      list-style:none;
-      display:flex;
-      gap:20px;
+
+    nav h2 {
+      color: #1e3a8a
     }
-    nav ul li a{
-      text-decoration:none;
-      font-weight:500;
-      color:#0f172a;
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
     }
-    nav ul li a:hover{color:#2563eb}
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    nav ul li a:hover {
+      color: #2563eb
+    }
 
     /* HERO */
-    .hero{
-      height:140vh;
-      background:url('gates.jpeg') center/cover no-repeat;
-      position:relative;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      color:white;
+    .hero {
+      height: 175vh;
+      background: url('gates.jpeg') center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
     }
-    .hero::after{
-      content:'';
-      position:absolute;
-      inset:0;
-      background:rgba(2,6,23,0.65);
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
     }
-    .hero-content{
-      position:relative;
-      z-index:1;
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
       top: 100px;
     }
-    .hero h1{font-size:3rem;
-    color: wheat;}
-    .hero p{margin:15px 0;
-    color: lightgoldenrodyellow;}
-    .hero button{
-      padding:12px 25px;
-      border:none;
-      border-radius:30px;
+
+    .hero h1 {
+      font-size: 3rem;
+      color: wheat;
+    }
+
+    .hero p {
+      margin: 15px 0;
+      color: lightgoldenrodyellow;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
       background: goldenrod;
-      color:black;
+      color: black;
       font-weight: 500;
-      font-size:1rem;
-      cursor:pointer;
-      margin:10px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
     }
 
     /* SECTIONS */
-    section{padding:90px 20px}
-    .container{max-width:1200px;margin:auto}
-    .section-title{text-align:center;margin-bottom:50px}
-    .section-title h2{font-size:2.2rem;color:#1e3a8a}
-    .section-title p{color:#475569}
+    section {
+      padding: 90px 20px
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: #1e3a8a
+    }
+
+    .section-title p {
+      color: #475569
+    }
 
     /* ABOUT */
-    .about{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:40px;
-      align-items:center;
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
     }
-    .about img{width:100%; height: 130%; border-radius:20px}
+
+    .about img {
+      width: 100%;
+      height: 130%;
+      border-radius: 20px
+    }
 
     /* CARDS */
-    .cards{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:25px;
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
     }
-    .card{
-      background:white;
-      border-radius:20px;
-      overflow:hidden;
-      box-shadow:0 10px 30px rgba(0,0,0,0.1);
-      transition:transform .3s;
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform .3s;
     }
-    .card:hover{transform:translateY(-8px)}
-    .card img{width:100%;height:200px;object-fit:cover}
-    .card-content{padding:20px}
-    .card-content h3{color:#1e3a8a;margin-bottom:10px}
-    .card-content p{font-size:.95rem;color:#334155}
+
+    .card:hover {
+      transform: translateY(-8px)
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover
+    }
+
+    .card-content {
+      padding: 20px
+    }
+
+    .card-content h3 {
+      color: #1e3a8a;
+      margin-bottom: 10px
+    }
+
+    .card-content p {
+      font-size: .95rem;
+      color: #334155
+    }
 
     /* COLORED SECTIONS */
-    .bg-blue{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white}
-    .bg-blue .section-title h2{color:white}
-    .bg-blue .section-title p{color:#e0e7ff}
+    .bg-blue {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white
+    }
+
+    .bg-blue .section-title h2 {
+      color: white
+    }
+
+    .bg-blue .section-title p {
+      color: #e0e7ff
+    }
 
     /* FOOTER */
-    footer{
-      background:#020617;
-      color:#cbd5f5;
-      text-align:center;
-      padding:30px;
+    footer {
+      background: #020617;
+      color: #cbd5f5;
+      text-align: center;
+      padding: 30px;
     }
 
-    @media(max-width:768px){
-      .about{grid-template-columns:1fr}
-      .hero h1{font-size:2.2rem}
+    @media(max-width:768px) {
+      .about {
+        grid-template-columns: 1fr
+      }
+
+      .hero h1 {
+        font-size: 2.2rem
+      }
     }
-  </style></head>
-<body><header>
-  <nav>
-    <h2>GATES Institute of Technology</h2>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#academics">Academics</a></li>
-      <li><a href="#departments">Departments</a></li>
-      <li><a href="#events">Events</a></li>
-      <li><a href="#placements">Placements</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header><!-- HERO --><section class="hero" id="home">
-  <div class="hero-content" data-aos="zoom-in">
-    <h1>Welcome to Gates Institute of Technology</h1>
-    <p>Empowering Future Engineers with Innovation & Excellence</p>
-    <button class="student-btn" onclick="window.location.href='student-dashboard.html'">Student Login</button>
-    <button class="faculty" onclick="window.location.href='faculty-dashboard.html'">Faculty Login</button>
-  </div>
-</section><!-- ABOUT --><section id="about">
-  <div class="container">
-    <div class="section-title">
-      <h2>About Our College</h2>
-      <p>Building Knowledge, Creating Leaders</p>
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <h2>GATES Institute of Technology</h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#placements">Placements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header><!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content" data-aos="zoom-in">
+      <h1>Welcome to Gates Institute of Technology</h1>
+      <p>Empowering Future Engineers with Innovation & Excellence</p>
+      <button class="student-btn" onclick="window.location.href='student-dashboard.html'">Student Login</button>
+      <button class="faculty" onclick="window.location.href='faculty-dashboard.html'">Faculty Login</button>
     </div>
-    <div class="about" data-aos="fade-up">
-      <img src="vksr.jpeg">
-      <div>
-        <p>
-          Gates Institute of Technology is a premier engineering institution
-          committed to academic excellence, research innovation, and holistic
-          development of students. The college provides a vibrant campus
-          environment supported by experienced faculty and modern infrastructure.
-        </p><br>
-        <p>
-          Our vision is to nurture technically sound, socially responsible, and
-          industry-ready professionals. Through continuous academic reforms and
-          practical exposure, GATES empowers students to achieve global success.
-        </p>
+  </section><!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Our College</h2>
+        <p>Building Knowledge, Creating Leaders</p>
       </div>
-    </div>
-  </div>
-</section><!-- ACADEMICS --><section id="academics" class="bg-blue">
-  <div class="container">
-    <div class="section-title">
-      <h2>Academics</h2>
-      <p>Strong Academic Foundation</p>
-    </div>
-    <div class="cards">
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
-        <div class="card-content">
-          <h3>UG Programs</h3>
-          <p>Industry-oriented undergraduate programs with hands-on learning.</p>
+      <div class="about" data-aos="fade-up">
+        <img src="vksr.jpeg">
+        <div>
+          <p>
+            Gates Institute of Technology is a premier engineering institution
+            committed to academic excellence, research innovation, and holistic
+            development of students. The college provides a vibrant campus
+            environment supported by experienced faculty and modern infrastructure.
+          </p><br>
+          <p>
+            Our vision is to nurture technically sound, socially responsible, and
+            industry-ready professionals. Through continuous academic reforms and
+            practical exposure, GATES empowers students to achieve global success.
+          </p>
         </div>
       </div>
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
-        <div class="card-content">
-          <h3>PG Programs</h3>
-          <p>Advanced postgraduate programs focused on research and innovation.</p>
-        </div>
+    </div>
+  </section><!-- ACADEMICS -->
+  <section id="academics" class="bg-blue">
+    <div class="container">
+      <div class="section-title">
+        <h2>Academics</h2>
+        <p>Strong Academic Foundation</p>
       </div>
-      <div class="card" data-aos="fade-up">
+      <div class="cards">
+        <div class="card" data-aos="fade-up">
+          <img src="Gates Library.jpg">
+          <div class="card-content">
+            <h3>UG Programs</h3>
+            <p>Industry-oriented undergraduate programs with hands-on learning.</p>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates Computer.jpg">
+          <div class="card-content">
+            <h3>PG Programs</h3>
+            <p>Advanced postgraduate programs focused on research and innovation.</p>
+          </div>
+        </div>
+        <!-- <div class="card" data-aos="fade-up">
         <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
         <div class="card-content">
           <h3>Examination Cell</h3>
           <p>Transparent and efficient examination and evaluation system.</p>
         </div>
+      </div> -->
       </div>
     </div>
-  </div>
-</section><!-- DEPARTMENTS --><section id="departments">
-  <div class="container">
-    <div class="section-title">
-      <h2>Departments</h2>
-      <p>Centers of Excellence</p>
-    </div>
-    <div class="cards">
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
-        <div class="card-content">
-          <h3>CSE (Data Science)</h3>
-          <p>Focus on AI, ML, Big Data and Analytics.</p>
-        </div>
+  </section><!-- DEPARTMENTS -->
+  <section id="departments">
+    <div class="container">
+      <div class="section-title">
+        <h2>Departments</h2>
+        <p>Centers of Excellence</p>
       </div>
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1581091215367-59ab6c4c2c1f">
-        <div class="card-content">
-          <h3>ECE</h3>
-          <p>Electronics, communication systems and VLSI design.</p>
+      <div class="cards">
+        <div class="card" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+          <div class="card-content">
+            <h3>Computer Science and Engineering</h3>
+            <p>Focus on AI, ML, Big Data and Analytics.</p>
+          </div>
         </div>
-      </div>
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
-        <div class="card-content">
-          <h3>Mechanical</h3>
-          <p>Design, manufacturing and thermal engineering.</p>
+        <div class="card" data-aos="fade-up">
+          <img src="gates ai.jpeg">
+          <div class="card-content">
+            <h3>CSE(Artificial Intelligence)</h3>
+            <p>Focus on AI, ML, Big Data and Analytics.</p>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section><!-- EVENTS --><section id="events" class="bg-blue">
-  <div class="container">
-    <div class="section-title">
-      <h2>Campus Life & Events</h2>
-      <p>Beyond Academics</p>
-    </div>
-    <div class="cards">
-      <div class="card" data-aos="zoom-in">
-        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846">
-        <div class="card-content">
-          <h3>Technical Fests</h3>
-          <p>Innovation-driven technical competitions and workshops.</p>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates ECE.jpeg">
+          <div class="card-content">
+            <h3>Electronics and Communication Engineering</h3>
+            <p>Electronics, communication systems and VLSI design.</p>
+          </div>
         </div>
-      </div>
-      <div class="card" data-aos="zoom-in">
-        <img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe">
-        <div class="card-content">
-          <h3>Hackathons</h3>
-          <p>24-hour problem solving and coding marathons.</p>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates EEE.jpeg">
+          <div class="card-content">
+            <h3>Electrical and Electronics Engineering</h3>
+            <p>Electronics</p>
+          </div>
         </div>
-      </div>
-      <div class="card" data-aos="zoom-in">
-        <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">
-        <div class="card-content">
-          <h3>Industrial Visits</h3>
-          <p>Real-world exposure through industry interactions.</p>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates MECH.jpeg">
+          <div class="card-content">
+            <h3>Mechanical Engineering</h3>
+            <p>Design, manufacturing and thermal engineering.</p>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates CIVIL.jpeg">
+          <div class="card-content">
+            <h3>CIVIL Engineering</h3>
+            <p>Design, manufacturing and thermal engineering.</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section><!-- PLACEMENTS --><section id="placements">
-  <div class="container">
-    <div class="section-title">
-      <h2>Placements</h2>
-      <p>Career Opportunities</p>
-    </div>
-    <div class="cards">
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
-        <div class="card-content">
-          <h3>Top Recruiters</h3>
-          <p>Leading MNCs and startups recruit our students every year.</p>
+  </section><!-- EVENTS -->
+  <section id="events" class="bg-blue">
+    <div class="container">
+      <div class="section-title">
+        <h2>Campus Life & Events</h2>
+        <p>Beyond Academics</p>
+      </div>
+      <div class="cards">
+        <div class="card" data-aos="zoom-in">
+          <img src="Gates Honor Awards.jpeg">
+          <div class="card-content">
+            <h3>Honor Awards</h3>
+            <p>Innovation-driven technical competitions and workshops.</p>
+          </div>
+        </div>
+        <div class="card" data-aos="zoom-in">
+          <img src="Gates IV.jpeg">
+          <div class="card-content">
+            <h3>Industrial Visits</h3>
+            <p>Real-world exposure through industry interactions.</p>
+          </div>
+        </div>
+        <div class="card" data-aos="zoom-in">
+          <img src="Gates Sports.jpg">
+          <div class="card-content">
+            <h3>Sports</h3>
+            <p>College Fest</p>
+          </div>
+        </div>
+        <div class="card" data-aos="zoom-in">
+          <img src="Gates Sports2.jpg">
+          <div class="card-content">
+            <h3>Sports</h3>
+            <p>College Fest</p>
+          </div>
+        </div>
+        <div class="card" data-aos="zoom-in">
+          <img src="events 1.jpg">
+          <div class="card-content">
+            <h3>Bharatha Natya</h3>
+            <p>events</p>
+          </div>
+        </div>
+        <div class="card" data-aos="zoom-in">
+          <img src="events 2.jpg">
+          <div class="card-content">
+            <h3>Dance</h3>
+            <p>events</p>
+          </div>
         </div>
       </div>
-      <div class="card" data-aos="fade-up">
-        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
-        <div class="card-content">
-          <h3>Career Guidance</h3>
-          <p>Training, internships and placement preparation support.</p>
+    </div>
+  </section><!-- PLACEMENTS -->
+  <section id="placements">
+    <div class="container">
+      <div class="section-title">
+        <h2>Placements</h2>
+        <p>Career Opportunities</p>
+      </div>
+      <div class="cards">
+        <div class="card" data-aos="fade-up">
+          <img src="Gates Placemets2.jpg">
+          <div class="card-content">
+            <h3>Top Recruiters</h3>
+            <p>Leading MNCs and startups recruit our students every year.</p>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <img src="Gates Placemets.jpg">
+          <div class="card-content">
+            <h3>Career Guidance</h3>
+            <p>Training, internships and placement preparation support.</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section><!-- FOOTER --><footer id="contact">
-  <p>GATES Institute of Technology | © 2026 All Rights Reserved</p>
-</footer><script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script><script>
-  AOS.init({duration:1200});
-</script></body>
+  </section><!-- FOOTER -->
+  <footer id="contact">
+    <p>GATES Institute of Technology | © 2026 All Rights Reserved</p>
+  </footer>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200 });
+  </script>
+</body>
+
 </html>
